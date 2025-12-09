@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+
+# MADR Framework specific
+# Keep structure but ignore content in data directories
+data/input/*
+!data/input/.gitkeep
+data/intermediate/chapters/*
+!data/intermediate/chapters/.gitkeep
+data/intermediate/chapter_results/*
+!data/intermediate/chapter_results/.gitkeep
+data/output/*
+!data/output/.gitkeep
+
+# Logs
+logs/*.log
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# OS specific
+Thumbs.db

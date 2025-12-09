@@ -1,0 +1,165 @@
+# MADR Framework - Agent Configuration
+# Defines all agents, their roles, and execution parameters
+
+agents:
+  # Analyzer Agent - Neutral content analysis
+  analyzer:
+    name: "Analyzer Agent"
+    description: "Performs neutral, structured content analysis per chapter"
+    enabled: true
+    prompt_file: "analyzer_agent.txt"
+
+    # LLM settings (can override project defaults)
+    llm:
+      provider: null  # null = use project default
+      model: null     # null = use provider default
+      temperature: 0.5  # Lower temperature for more consistent analysis
+      max_tokens: 4096
+
+    # Output configuration
+    output:
+      format: "markdown"
+      template: "templates/analyzer_output.md"
+
+    # Expected output sections
+    output_sections:
+      - "summary"
+      - "key_claims"
+      - "assumptions"
+      - "dependencies"
+      - "open_questions"
+
+  # Critical Agent - OT/Technical Integrity Custodian
+  critic_ot:
+    name: "Custodian of Technical Integrity"
+    description: "Critical analysis from OT/Technical/Asset Management perspective"
+    enabled: true
+    prompt_file: "critic_ot_agent.txt"
+
+    llm:
+      provider: null
+      model: null
+      temperature: 0.7  # Higher temperature for creative counter-arguments
+      max_tokens: 4096
+
+    output:
+      format: "markdown"
+      template: "templates/critic_output.md"
+
+    output_sections:
+      - "fallacies_detected"
+      - "framing_issues"
+      - "risk_assessment"
+      - "domain_conflicts"
+      - "counter_arguments"
+      - "alternative_formulations"
+
+  # Style Agent - Language and Style Review
+  style:
+    name: "Language & Style Agent"
+    description: "Focuses on readability, tone, accessibility, and consistent language use"
+    enabled: false  # Optional agent, disabled by default
+    prompt_file: "style_agent.txt"
+
+    llm:
+      provider: null
+      model: null
+      temperature: 0.5
+      max_tokens: 2048
+
+    output:
+      format: "markdown"
+      template: "templates/style_output.md"
+
+    output_sections:
+      - "readability_assessment"
+      - "tone_analysis"
+      - "terminology_consistency"
+      - "accessibility_notes"
+      - "style_recommendations"
+
+  # Synthesizer Agent - Document-wide synthesis
+  synthesizer:
+    name: "Synthesizer Agent"
+    description: "Combines all chapter results into coherent document-wide analysis"
+    enabled: true
+    prompt_file: "synthesizer_agent.txt"
+
+    llm:
+      provider: null
+      model: null
+      temperature: 0.6
+      max_tokens: 8192  # Larger output for full document synthesis
+
+    output:
+      format: "markdown"
+      template: "templates/synthesizer_output.md"
+
+    output_sections:
+      - "executive_summary"
+      - "document_wide_analysis"
+      - "cross_chapter_themes"
+      - "structural_weaknesses"
+      - "recurring_patterns"
+      - "global_recommendations"
+      - "priority_actions"
+
+    # Synthesis-specific settings
+    settings:
+      harmonize_terminology: true
+      cross_reference: true
+      identify_contradictions: true
+
+  # Auditor Agent - Quality Framework Validation
+  auditor:
+    name: "Auditor Agent"
+    description: "Tests final analysis against quality framework criteria"
+    enabled: true
+    prompt_file: "auditor_agent.txt"
+
+    llm:
+      provider: null
+      model: null
+      temperature: 0.3  # Low temperature for consistent scoring
+      max_tokens: 6144
+
+    output:
+      format: "markdown"
+      template: "templates/auditor_output.md"
+
+    output_sections:
+      - "audit_summary"
+      - "criteria_scores"
+      - "detailed_assessment"
+      - "improvement_recommendations"
+      - "compliance_matrix"
+
+    # Auditor-specific settings
+    settings:
+      scoring_system: "four_point"  # fully_met, partially_met, not_met, not_applicable
+      require_justification: true
+      generate_improvement_plan: true
+
+# Agent Execution Order
+execution:
+  # Chapter-level agents (executed per chapter)
+  chapter_pipeline:
+    - "analyzer"
+    - "critic_ot"
+    # - "style"  # Uncomment to enable
+
+  # Document-level agents (executed once on full document)
+  document_pipeline:
+    - "synthesizer"
+    - "auditor"
+
+# Agent Dependencies
+dependencies:
+  synthesizer:
+    requires:
+      - "analyzer"
+      - "critic_ot"
+
+  auditor:
+    requires:
+      - "synthesizer"

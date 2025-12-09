@@ -1,0 +1,275 @@
+Hieronder staat een ontwerp-/definitietekst die je 1-op-1 als basis kunt gebruiken voor je repo (bijvoorbeeld als `PROJECT_DEFINITION.md` of als uitgebreide intro in `README.md`).
+
+---
+
+# Projectdefinitie — Multi-Agent Document Review & Audit Framework
+
+## 1. Doel en context
+
+Dit project heeft als doel een herbruikbaar framework te bieden om **grote documenten systematisch te analyseren, kritisch te beoordelen en te auditen** met behulp van een **multi-agent benadering**.
+
+Kernidee:
+
+1. Een groot bron­document (bijvoorbeeld beleidsstuk, architectuurdocument, PSA, SLA, kwaliteitskader) wordt **opgeknipt per hoofdstuk**.
+2. Per hoofdstuk wordt een **multi-agent review** uitgevoerd, waarin per agent een specifiek perspectief wordt toegepast (bijvoorbeeld: inhoudelijke analyse, kritische OT/Techniek-belangen, taal & stijl, etc.).
+3. De **tussenresultaten per hoofdstuk** (analyse, feedback, kritische argumentatie) worden als afzonderlijke artefacten opgeslagen.
+4. Alle hoofdstukresultaten worden vervolgens **samengevoegd en gesynthetiseerd** tot één coherente, documentbrede analyse/feedback/argumentatie.
+5. Deze eindanalyse wordt **getoetst aan een separaat audit-/kwaliteitskader** dat als bijlage wordt meegeleverd. Dit kader beschrijft onder meer criteria als consistentie, coherentie, taalgebruik, feitelijke juistheid, volledigheid en herleidbaarheid. 
+
+Het framework moet generiek genoeg zijn om voor verschillende documenttypes en kwaliteitskaders te worden ingezet, maar ook specifiek genoeg om bijvoorbeeld de belangen van een OT/Techniek-domein te kunnen verdedigen via gespecialiseerde agents (zoals de “Custodian of Technical Integrity”). 
+
+---
+
+## 2. Kwaliteitskader als toetsingsbasis
+
+Het project gebruikt een **kwaliteitskaderdocument** als centrale referentie voor de beoordeling.
+
+### 2.1 Toepassingsgebied van het kwaliteitskader
+
+**Belangrijk onderscheid**: Het kwaliteitskader wordt **uitsluitend toegepast op de eindanalyse** (de samengevoegde, documentbrede output van het framework). Het kader wordt dus **NIET** toegepast op:
+
+* Het **oorspronkelijke brondocument** dat wordt geanalyseerd
+* De **individuele hoofdstukresultaten** van afzonderlijke agents
+
+De tussenproducten (per-hoofdstuk analyses en beoordelingen) dienen als input voor de synthesestap, maar worden niet afzonderlijk getoetst aan het kwaliteitskader. Pas de **uiteindelijke, samengevoegde analyse** wordt auditabel gemaakt via de kwaliteitscriteria.
+
+Dit onderscheid voorkomt dat het framework onbedoeld het brondocument zelf probeert te beoordelen. Het framework genereert een AI-gestuurde analyse van het brondocument, en dié analyse wordt vervolgens getoetst aan het kwaliteitskader om de kwaliteit van de AI-gegenereerde output te waarborgen.
+
+### 2.2 Kwaliteitscriteria
+
+Het kader definieert onder andere de volgende hoofdcriteria:
+
+* **Consistentie** (terminologie, definities, samenhang probleemstelling–analyse–conclusies)
+* **Coherentie** (logische opbouw, conclusies sluiten aan op analyse)
+* **Taalgebruik en stijl** (helder, neutraal, professioneel, uitleg van vaktermen)
+* **Feitelijke juistheid** (correcte termen, data, referenties)
+* **Duidelijkheid en relevantie** (toegankelijk, geen ballast of doublures)
+* **Volledigheid** (alle noodzakelijke onderdelen aanwezig, afhankelijk van documenttype)
+* **Herleidbaarheid** (conclusies te herleiden tot brondata/analyses)
+* **Validatie / toetsing** (erkenning door experts of data, waar relevant)
+* **Doelgerichtheid van aanbevelingen** (direct gekoppeld aan oorzaken of bevindingen)
+* **Meetbaarheid van effect** (hoe effectiviteit van maatregelen wordt gemonitord)
+* **Reflectie en leerpunten** (brede inzichten, proces- of systeemleerpunten) 
+
+Het framework biedt:
+
+* Een **hoofdstukreview-stap**, waarin elk hoofdstuk wordt geanalyseerd door gespecialiseerde agents (zonder formele toetsing aan het kwaliteitskader).
+* Een **synthesestap**, waarin alle hoofdstukresultaten worden samengevoegd tot één coherente, documentbrede analyse.
+* Een **auditstap**, waarin de samengevoegde eindanalyse wordt getoetst aan het kwaliteitskader om de kwaliteit van de AI-gegenereerde output te waarborgen. 
+
+Het kwaliteitskader zelf is configureerbaar en kan per project worden vervangen of uitgebreid.
+
+---
+
+## 3. Multi-agent benadering
+
+De kern van de oplossing is een **multi-agent architectuur**, waarbij iedere agent een eigen rol, perspectief en system prompt heeft. Agents opereren op hoofdstukniveau of documentniveau.
+
+### 3.1 Voorbeelden van agents
+
+* **Analyzer Agent**
+  Richt zich op neutrale, gestructureerde inhoudsanalyse per hoofdstuk:
+
+  * Samenvatting
+  * Sleutelclaims en aannames
+  * Afhankelijkheden en context
+  * Open vragen en onduidelijkheden
+
+* **Kritische Agent / OT-Custodian**
+  Bijvoorbeeld de aangeleverde “Custodian of Technical Integrity” die:
+
+  * Drogredeneringen, framing en scope-misbruik detecteert
+  * Risico’s voor assetcontinuïteit, OT-veiligheid en assetmanagement identificeert
+  * IT-centrische dominantie of domeinovertreding blootlegt
+  * Alternatieve formuleringen en harde tegenargumenten formuleert vanuit OT/Assetmanagement-perspectief 
+
+* **Taal & Stijl Agent (optioneel)**
+  Focust op leesbaarheid, toon, toegankelijkheid en consistent taalgebruik.
+
+* **Synthesizer Agent**
+  Combineert alle hoofdstukresultaten (van meerdere agents) tot:
+
+  * Eén consistent, documentbreed overzicht
+  * Cross-chapter thema’s (structurele zwaktes, herhalende patronen)
+  * Globale aanbevelingen
+
+* **Auditor Agent**
+  Toetst de **eindanalyse** aan het kwaliteitskader:
+
+  * Checkt per criterium of de analyse voldoet
+  * Maakt een overzicht van “volledig / gedeeltelijk / niet voldaan / niet van toepassing”
+  * Genereert een gestructureerd auditrapport met verbeteradviezen 
+
+Belangrijk uitgangspunt: de repo **legt het agent-framework vast**, maar **beperkt** de implementatie niet tot één specifiek agent-profiel. Het aangeleverde OT/Techniek-profiel is een concreet voorbeeld dat in de repo als standaard-agent kan worden opgenomen, maar de architectuur is bedoeld om extra of alternatieve agentrollen eenvoudig te kunnen configureren. 
+
+---
+
+## 4. Functionele scope
+
+### 4.1 In scope
+
+1. **Documentinvoer en pre-processing**
+
+   * Ondersteuning voor minimaal: Markdown, tekst, en bij voorkeur PDF/DOCX (via converter).
+   * Opsplitsen van het bron­document in hoofdstukken op basis van headings, inhoudsopgave of een LLM-gebaseerde segmentatie.
+
+2. **Hoofdstukgewijze multi-agent review**
+
+   * Per hoofdstuk:
+
+     * Roep één of meerdere agents aan.
+     * Genereer per agent een afzonderlijk resultaat (Markdown/JSON).
+     * Sla alle tussenresultaten per hoofdstuk op in een gestructureerde folderstructuur.
+
+3. **Documentbrede synthese**
+
+   * Verzamel alle hoofdstukresultaten.
+   * Laat een Synthesizer Agent een coherent **totaaloverzicht** en **globale argumentatie** produceren.
+   * Zorg voor expliciete aandacht voor consistentie in termen, definities en conclusielijnen.
+
+4. **Audit tegen kwaliteitskader**
+
+   * Lees het audit-/kwaliteitskader in als referentie.
+   * Laat een Auditor Agent per criterium beoordelen in hoeverre de eindanalyse voldoet.
+   * Genereer een **auditrapport** met:
+
+     * scores/status per criterium
+     * onderbouwing
+     * concrete verbeteradviezen.
+
+5. **Artefactbeheer**
+
+   * Alle stappen produceren expliciete artefacten:
+
+     * Gesplitste hoofdstukken
+     * Per-hoofdstuk analyses
+     * Per-hoofdstuk kritische reviews
+     * Documentbrede analyse
+     * Auditrapport
+   * Artefacten zijn geschikt voor versiebeheer (Git), review en hergebruik.
+
+### 4.2 Buiten scope (voor de eerste versie)
+
+* Volledige web-UI of workflow-management (kan later).
+* Complexe rechten- en autorisatielaag.
+* Geautomatiseerde integratie met externe systemen (SharePoint, Confluence, etc.).
+
+---
+
+## 5. Niet-functionele eisen
+
+* **Transparantie & herleidbaarheid**
+  Elke LLM-call levert een traceerbaar resultaat op dat in een bestand wordt vastgelegd en aan een hoofdstuk/agent kan worden gekoppeld.
+
+* **Configuratie-gedreven**
+
+  * Agents, modellen, prompts en kwaliteitskaders worden via configuratiebestanden (bijv. YAML) ingesteld.
+  * Geen hard-gecodeerde koppelingen naar specifieke modellen of providers.
+
+* **Herbruikbaarheid**
+  Het framework moet voor verschillende documenten, domeinen en organisaties hergebruikbaar zijn, alleen door:
+
+  * andere prompts
+  * ander kwaliteitskader
+  * andere agent-configuratie te definiëren.
+
+* **Uitbreidbaarheid**
+  Nieuwe agents, extra auditcriteria of aanvullende verwerkingsstappen kunnen worden toegevoegd zonder de bestaande architectuur te breken.
+
+* **Reproduceerbaarheid**
+  Een volledige run (met configuratie, prompts en inputdocumenten) moet later opnieuw gedraaid kunnen worden met vergelijkbare resultaten.
+
+---
+
+## 6. Globale architectuur & workflow
+
+### 6.1 Overzicht stappen
+
+1. **Inlezen & Splitsen**
+
+   * Module: `document_loader` + `splitter`
+   * Input: bron­document
+   * Output: `chapter_01.md`, `chapter_02.md`, ... in `data/intermediate/chapters/`
+
+2. **Hoofdstuk-pipeline (multi-agent)**
+
+   * Module: `chapter_pipeline`
+   * Voor elk hoofdstuk:
+
+     * Analyzer Agent → inhoudsanalyse
+     * Kritische Agent(en) → kritische beoordeling, OT/Techniek-belangen, etc.
+     * (Optioneel) Taal & Stijl Agent, andere domeinspecifieke agents
+   * Output per hoofdstuk:
+
+     * `chapter_01.analyzer.md`
+     * `chapter_01.critic_ot.md`
+     * `chapter_01.style.md`
+     * etc.
+
+3. **Synthesis**
+
+   * Module: `merger` / `synthesizer`
+   * Bundelt per-hoofdstuk resultaten en genereert:
+
+     * Één documentbrede analyse & kritische argumentatie
+   * Output: `data/output/full_analysis.md`
+
+4. **Audit**
+
+   * Module: `auditor`
+   * Input:
+
+     * `full_analysis.md` (de AI-gegenereerde eindanalyse)
+     * `audit_criteria.*` (kwaliteitskader)
+   * Auditor Agent:
+
+     * Toetst de **eindanalyse** (niet het brondocument!) per criterium uit het kwaliteitskader
+     * Beoordeelt de kwaliteit van de AI-gegenereerde analyse
+     * Genereert auditrapport (in tabelvorm + toelichting)
+   * Output: `data/output/audit_report.md`
+
+   **Let op**: De audit toetst uitsluitend de AI-gegenereerde eindanalyse aan het kwaliteitskader. Het oorspronkelijke brondocument en de individuele hoofdstukresultaten worden niet getoetst aan dit kader.
+
+5. **CLI / Orchestratie**
+
+   * Eén commandline entrypoint dat:
+
+     * de volledige pipeline kan draaien
+     * of specifieke stappen (bijv. alleen hoofdstukanalyse of alleen audit).
+
+---
+
+## 7. Repo-indeling (conceptueel)
+
+Op hoofdlijnen wordt de repo ingericht als:
+
+* `config/` – project- en agentconfiguratie (YAML)
+* `prompts/` – system prompts per agent (inclusief standaard “Custodian of Technical Integrity”) 
+* `data/input/` – bron­document + kwaliteitskader
+* `data/intermediate/` – gesplitste hoofdstukken + per-hoofdstuk resultaten
+* `data/output/` – eindanalyse en auditrapport
+* `src/` – implementatie van loader, splitter, agents, pipelines, auditor
+* `tests/` – basistests voor pipeline en modules
+
+Exacte bestandsnamen worden in de implementatiefase nader gespecificeerd, maar de architectuur gaat uit van een duidelijke scheiding tussen **configuratie**, **prompts**, **data** en **code**.
+
+---
+
+## 8. Gebruiksscenario’s
+
+1. **Review van ICT/architectuurdocumenten vanuit OT/Techniek**
+
+   * Een PSA, “basis ICT kaders” of ander IT-document wordt ingevoerd.
+   * De “Custodian of Technical Integrity” wordt als één van de kritische agents geactiveerd om specifiek OT/Assetmanagement-belangen te bewaken. 
+   * Eindresultaat: documentbrede analyse + auditrapport dat direct inzetbaar is voor feedback richting IT.
+
+2. **Kwaliteitsbewaking van interne rapporten / adviezen**
+
+   * Het kwaliteitskader wordt gebruikt als generiek beoordelingsraamwerk. 
+   * Het framework helpt om eigen documenten te verbeteren voordat ze naar management of externe partijen gaan.
+
+3. **Training & governance**
+
+   * De repo kan dienen als referentie-implementatie voor datagedreven kwaliteitsbewaking van documentatie en besluitvorming.
+
+---
